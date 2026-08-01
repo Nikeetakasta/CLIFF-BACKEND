@@ -1,0 +1,34 @@
+# Render Blueprint — non-secret config only.
+# Set secrets in Render Dashboard → Environment (do not commit them here):
+#   MONGODB_URI, JWT_SECRET, JWT_EXPIRE, FRONTEND_URL,
+#   EMAIL_USER, EMAIL_PASSWORD, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, USD_INR_RATE
+#
+# sync: false = value is managed in the dashboard, not from this file.
+
+services:
+  - type: web
+    name: cliff-backend
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRE
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASSWORD
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: USD_INR_RATE
+        sync: false
